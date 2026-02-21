@@ -1,0 +1,18 @@
+[project]
+name = "text-to-image-backend"
+version = "0.1.0"
+description = "Local text-to-image generation API using SDXL-Turbo on Apple Silicon"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "diffusers>=0.27",
+    "transformers>=4.30,<5.0",
+    "accelerate",
+    "torch",
+    "Pillow",
+    "python-multipart",
+]
+
+[tool.uv]
+dev-dependencies = []
