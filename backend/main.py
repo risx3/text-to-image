@@ -1,4 +1,5 @@
 import io
+import os
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException
@@ -7,6 +8,9 @@ from fastapi.responses import Response
 from pydantic import BaseModel
 
 import model
+
+CORS_ORIGINS = os.environ.get("CORS_ORIGINS", "http://localhost:5173,http://localhost:4173").split(",")
+MAX_STEPS = int(os.environ.get("MAX_STEPS", 8))
 
 
 @asynccontextmanager
@@ -20,7 +24,7 @@ app = FastAPI(lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=CORS_ORIGINS,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -41,7 +45,7 @@ def generate(req: GenerateRequest):
     if not req.prompt.strip():
         raise HTTPException(status_code=400, detail="Prompt cannot be empty.")
 
-    steps = max(1, min(req.steps, 8))
+    steps = max(1, min(req.steps, MAX_STEPS))
 
     try:
         image = model.generate(req.prompt, num_steps=steps)

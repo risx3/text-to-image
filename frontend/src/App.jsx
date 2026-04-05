@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-const API = "http://localhost:8000";
+const API = import.meta.env.VITE_API_URL ?? "http://localhost:8000";
 
 const styles = {
   page: {
@@ -211,7 +211,7 @@ export default function App() {
       <div style={styles.page}>
         <div style={styles.card}>
           <h1 style={styles.title}>Text to Image</h1>
-          <p style={styles.subtitle}>SDXL-Turbo · runs locally on Apple Silicon</p>
+          <p style={styles.subtitle}>SDXL-Turbo · runs locally on your hardware</p>
 
           <label style={styles.label} htmlFor="prompt">
             Prompt
